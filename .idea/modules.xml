@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/Ejercicios_Segundo_Trimestre.iml" filepath="$PROJECT_DIR$/.idea/Ejercicios_Segundo_Trimestre.iml" />
+      <module fileurl="file://$PROJECT_DIR$/practicaUno/p1ej1/p1ej1.iml" filepath="$PROJECT_DIR$/practicaUno/p1ej1/p1ej1.iml" />
+      <module fileurl="file://$PROJECT_DIR$/practicaUno/p1ej2/p1ej2.iml" filepath="$PROJECT_DIR$/practicaUno/p1ej2/p1ej2.iml" />
+      <module fileurl="file://$PROJECT_DIR$/practicaDos/p2ej1/p2ej1.iml" filepath="$PROJECT_DIR$/practicaDos/p2ej1/p2ej1.iml" />
+      <module fileurl="file://$PROJECT_DIR$/practicaDos/practicaDos.iml" filepath="$PROJECT_DIR$/practicaDos/practicaDos.iml" />
+      <module fileurl="file://$PROJECT_DIR$/practicaUno/practicaUno.iml" filepath="$PROJECT_DIR$/practicaUno/practicaUno.iml" />
+    </modules>
+  </component>
+</project>
