@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/ej1/ej1.iml" filepath="$PROJECT_DIR$/ej1/ej1.iml" />
+      <module fileurl="file://$PROJECT_DIR$/ej2/ej2.iml" filepath="$PROJECT_DIR$/ej2/ej2.iml" />
       <module fileurl="file://$PROJECT_DIR$/practicaUno.iml" filepath="$PROJECT_DIR$/practicaUno.iml" />
     </modules>
   </component>

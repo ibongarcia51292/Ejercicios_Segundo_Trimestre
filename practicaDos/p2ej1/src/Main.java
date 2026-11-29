@@ -13,8 +13,9 @@
 //  i) Calcular la suma y la media aritmética de los valores contenidos. ´
 //  j) Finalizar.
 
-private static ArrayList<Double> lista = new ArrayList<>();
-private static Scanner sc = new Scanner(System.in);
+public static boolean error;
+public static ArrayList<Double> lista = new ArrayList<>();
+public static Scanner sc = new Scanner(System.in);
 void main() {
     primerDato();
     menu();
@@ -80,7 +81,27 @@ public static void menu(){
         }
     } while (opcion != 'j');
 }
-public static void maxMin(){}
+public static void maxMin(){
+    do {
+        error = true;
+        if (lista.isEmpty()){
+            System.out.println("La lista está vacía, necesitas al menos dos valores.");
+        }
+        double min = lista.getFirst();
+        double max = lista.getFirst();
+        for (double num : lista) {
+            if (num < min){
+                min = num;
+            }
+            if (num > max){
+                max = num;
+            }
+            error = false;
+        }
+        System.out.println("El valor máximo es " + max);
+        System.out.println("El valor mínimo es " + min);
+    } while (error);
+}
 public static void buscarNumero(){}
 public static void buscarYBorrar(){}
 public static void convertirArray(){}
