@@ -122,7 +122,8 @@ public static void buscarYBorrar(){
     }
 }
 public static void convertirArray(){
-
+Double[] array = new Double[lista.size()];
+array = lista.toArray(array);
 }
 public static void mostrarTamanio(){}
 public static void insertarFinal(){}
