@@ -102,9 +102,28 @@ public static void maxMin(){
         System.out.println("El valor mínimo es " + min);
     } while (error);
 }
-public static void buscarNumero(){}
-public static void buscarYBorrar(){}
-public static void convertirArray(){}
+public static void buscarNumero(){
+    System.out.println("Introduce un número para buscarlo en la lista:");
+    double buscarNum = sc.nextDouble();
+    if (lista.contains(buscarNum)){
+        System.out.println("Se ha encontrado el número " + buscarNum);
+    } else {
+        System.out.println("El número introducido no existe en la lista.");
+    }
+}
+public static void buscarYBorrar(){
+    System.out.println("Introduce un número para eliminarlo de la lista:");
+    double eliminarNum = sc.nextDouble();
+    if (lista.contains(eliminarNum)){
+        lista.remove(eliminarNum);
+        System.out.println("Se ha eliminado el número " + eliminarNum);
+    } else {
+        System.out.println("El número introducido no existe en la lista.");
+    }
+}
+public static void convertirArray(){
+
+}
 public static void mostrarTamanio(){}
 public static void insertarFinal(){}
 public static void insertarEnPosicion(){}
