@@ -15,8 +15,25 @@ import java.util.Scanner;
 public class Main {
     public static Scanner sc = new Scanner(System.in);
     public static Map<Integer, String> agenda = new HashMap<>();
+    public static int numTlf;
+    public static String nombre;
+
     public static void main(String[] args) {
 
+        primerContacto();
+        menu();
+    }
+
+    public static void primerContacto(){
+
+        System.out.println("Añade tu primer contacto." +
+                "\nNúmero de teléfono:");
+        numTlf = sc.nextInt();
+        sc.nextLine();
+        System.out.println("Nombre del contacto:");
+        nombre = sc.nextLine();
+        agenda.put(numTlf, nombre);
+        System.out.println("Contacto añadido correctamente.");
     }
 
     public static void menu() {
@@ -33,6 +50,7 @@ public class Main {
                 System.out.println("Elige una opción: ");
 
                 opcion = sc.nextInt();
+                sc.nextLine();
                 if (opcion < 1 || opcion > 6) {
                     System.out.println("Opción no válida. Introduce un número del 1 al 6:");
                     continue;
@@ -53,10 +71,50 @@ public class Main {
         } while (opcion != '6');
     }
 
-    public static void anadirNum(){}
-    public static void borrarNum(){}
-    public static void buscarNum(){}
-    public static void borrarPorNombre(){}
-    public static void buscarPorNombre(){}
+    public static void anadirNum(){
+        System.out.println("Añade un contacto." +
+                "\nNúmero de teléfono:");
+        numTlf = sc.nextInt();
+        sc.nextLine();
+        System.out.println("Nombre del contacto:");
+        nombre = sc.nextLine();
+        agenda.put(numTlf, nombre);
+        System.out.println("Contacto añadido correctamente.");
+    }
+
+    public static void borrarNum(){
+        System.out.println("Para eliminar un contacto, introduce su número de teléfono:");
+        numTlf = sc.nextInt();
+        sc.nextLine();
+        agenda.remove(numTlf);
+        System.out.println("Contacto eliminado correctamente.");
+    }
+
+    public static void buscarNum(){
+        System.out.println("Para buscar un contacto, introduce su número de teléfono:");
+        System.out.println("Número de teléfono:");
+        numTlf = sc.nextInt();
+        sc.nextLine();
+        System.out.println(agenda.get(numTlf));
+    }
+
+    public static void borrarPorNombre(){
+        System.out.println("Para borrar un contacto, introduce su nombre:");
+        System.out.println("Nombre del contacto:");
+        nombre = sc.nextLine();
+        if (agenda.containsValue(nombre)){
+            agenda.remove(numTlf);
+            System.out.println("El contacto se ha eliminado correctamente.");
+        } else {
+            System.out.println("No hay ningún contacto con ese nombre.");
+        }
+    }
+
+    public static void buscarPorNombre(){
+        System.out.println("Para buscar un contacto, introduce su nombre:");
+        System.out.println("Nombre del contacto:");
+        nombre = sc.nextLine();
+        System.out.println(agenda.get(numTlf));
+    }
 
 }
