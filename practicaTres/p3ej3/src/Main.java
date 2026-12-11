@@ -10,15 +10,18 @@
 
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.Iterator;
 import java.util.Scanner;
 
 public class Main {
-    public static Deque <String> pilaLibros = new ArrayDeque<>();
+    public static Deque<String> pilaLibros = new ArrayDeque<>();
     public static Scanner sc = new Scanner(System.in);
+
     public static void main(String[] args) {
         menu();
     }
-    public static void menu(){
+
+    public static void menu() {
         char opcion = 0;
         do {
             try {
@@ -31,15 +34,21 @@ public class Main {
                 System.out.println("f) Salir del programa\n");
                 System.out.println("Elige una opción: ");
 
-                opcion = Character.toLowerCase(sc.nextLine().charAt(0));
+                String entrada = sc.nextLine().trim();
+                if (entrada.isEmpty()) {
+                    System.out.println("No has introducido ninguna opción. Introduce una letra de la 'a' a la 'f':");
+                    continue;
+                }
 
-                switch (opcion){
-                    case 'a'-> anadirLibro();
-                    case 'b'-> consultarLibro();
-                    case 'c'-> retirarLibro();
-                    case 'd'-> mostrarLibros();
-                    case 'e'-> verificarPila();
-                    case 'f'-> System.out.println("Finalizando programa...");
+                opcion = Character.toLowerCase(entrada.charAt(0));
+
+                switch (opcion) {
+                    case 'a' -> anadirLibro();
+                    case 'b' -> consultarLibro();
+                    case 'c' -> retirarLibro();
+                    case 'd' -> mostrarLibros();
+                    case 'e' -> verificarPila();
+                    case 'f' -> System.out.println("Finalizando programa...");
                     default -> System.out.println("Opción no válida. Introduce una letra de la 'a' a la 'f'.");
                 }
             } catch (Exception e) {
@@ -48,33 +57,57 @@ public class Main {
         } while (opcion != 'f');
     }
 
-    public static void anadirLibro(){
+    public static void anadirLibro() {
         System.out.println("Introduce el título del libro:");
-        String nombreLibro = sc.nextLine();
+        String nombreLibro = sc.nextLine().trim();
+
+        if (nombreLibro.isEmpty()) {
+            System.out.println("Error: El título no puede estar vacío.");
+            return;
+        }
+
         pilaLibros.addLast(nombreLibro);
         System.out.println("El libro ha sido añadido con éxito.");
     }
 
-    public static void consultarLibro(){
+    public static void consultarLibro() {
+        if (pilaLibros.isEmpty()) {
+            System.out.println("La pila está vacía, no hay ningún libro en la parte superior.");
+            return;
+        }
+
         String ultimo = pilaLibros.getLast();
-        System.out.println("El último libro es: " + ultimo);
+        System.out.println("El libro en la parte superior es: " + ultimo);
     }
 
-    public static void retirarLibro(){
+    public static void retirarLibro() {
+        if (pilaLibros.isEmpty()) {
+            System.out.println("La pila está vacía, no se puede retirar ningún libro.");
+            return;
+        }
+
         String ultimo = pilaLibros.removeLast();
-        System.out.println("Has retirado el último libro de la pila: " + ultimo);
+        System.out.println("Has retirado el libro de la parte superior: " + ultimo);
     }
 
-    public static void mostrarLibros(){
-        System.out.println("Mostrando todos los libros...\n");
-        System.out.println(pilaLibros);
+    public static void mostrarLibros() {
+        if (pilaLibros.isEmpty()) {
+            System.out.println("La pila está vacía, no hay libros que mostrar.");
+            return;
+        }
+
+        System.out.println("Mostrando todos los libros (del más reciente al más antiguo):\n");
+        Iterator<String> it = pilaLibros.descendingIterator();
+        while (it.hasNext()) {
+            System.out.println("- " + it.next());
+        }
     }
 
-    public static void verificarPila(){
-        if (pilaLibros.isEmpty()){
+    public static void verificarPila() {
+        if (pilaLibros.isEmpty()) {
             System.out.println("La pila de libros está vacía.");
         } else {
-            System.out.println("Hay libros en la pila.");
+            System.out.println("Hay " + pilaLibros.size() + " libro(s) en la pila.");
         }
     }
 }

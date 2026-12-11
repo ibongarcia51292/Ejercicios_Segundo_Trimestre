@@ -13,6 +13,10 @@
 //  i) Calcular la suma y la media aritmética de los valores contenidos. ´
 //  j) Finalizar.
 
+import java.util.ArrayList;
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
 public static boolean error;
 public static ArrayList<Double> lista = new ArrayList<>();
 public static Scanner sc = new Scanner(System.in);
